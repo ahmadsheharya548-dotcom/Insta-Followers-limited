@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Instagram Followers Limited</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:340px;
+    padding:35px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1{
+    margin-bottom:20px;
+    font-family: cursive;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#0095f6;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0077cc;
+}
+
+.loading{
+    display:none;
+    margin-top:15px;
+    font-weight:bold;
+    color:#555;
+}
+
+.followers{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    color:#333;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>SocialHub</h1>
+
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+
+<button onclick="startProcess()">get followers</button>
+
+<div class="loading" id="loading">Verifying Account...</div>
+<div class="followers" id="followers">Followers: 0</div>
+
+</div>
+
+<script>
+function startProcess(){
+    document.getElementById("loading").style.display="block";
+
+    setTimeout(function(){
+        document.getElementById("loading").innerText="Adding Followers...";
+        animateFollowers();
+    },2000);
+}
+
+function animateFollowers(){
+    let count = 0;
+    let followersDiv = document.getElementById("followers");
+    followersDiv.style.display="block";
+
+    let interval = setInterval(function(){
+        count += 25;
+        followersDiv.innerText="Followers: " + count;
+        if(count >= 1000){
+            clearInterval(interval);
+            document.getElementById("loading").innerText="Success ✅";
+        }
+    },40);
+}
+</script>
+
+</body>
+</html>
